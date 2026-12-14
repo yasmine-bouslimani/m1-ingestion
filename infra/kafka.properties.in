@@ -1,0 +1,13 @@
+process.roles=broker,controller
+node.id=1
+controller.quorum.bootstrap.servers=127.0.0.1:@CONTROLLER@
+controller.listener.names=CONTROLLER
+listeners=PLAINTEXT://127.0.0.1:@BROKER@,CONTROLLER://127.0.0.1:@CONTROLLER@
+advertised.listeners=PLAINTEXT://127.0.0.1:@BROKER@
+inter.broker.listener.name=PLAINTEXT
+listener.security.protocol.map=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+log.dirs=@ROOT@/.runtime/kafka-data
+offsets.topic.replication.factor=1
+offsets.topic.num.partitions=3
+auto.create.topics.enable=false
+log.retention.hours=168
